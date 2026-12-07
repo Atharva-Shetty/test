@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Subodhi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk1:#ffd6e5; --desk2:#f9a8c6; --paper:#fff7fa; --ink:#4a1e36; --soft:#8a5370;
+    --rose:#d6407a; --rose2:#ec7aa3; --blush:#ffe3ee; --line:#f2b8cf; --gold:#e9c27a;
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body {
+    color:var(--ink); font-family:"Cormorant Garamond",Georgia,serif; font-size:1.25rem; line-height:1.55;
+    background:radial-gradient(circle at 20% 15%, #fff0f6 0, transparent 45%),
+               radial-gradient(circle at 85% 90%, #f48fb5 0, transparent 50%),
+               linear-gradient(160deg, var(--desk1), var(--desk2));
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.25rem;
+    padding:max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+    overflow:hidden; position:relative;
+  }
+
+  /* drifting petals */
+  .petal { position:fixed; top:-8vh; width:14px; height:18px; background:var(--rose2); opacity:.55;
+    border-radius:80% 0 80% 0; animation:fall linear infinite; pointer-events:none; z-index:0; }
+  @keyframes fall { to { transform:translate(60px,112vh) rotate(540deg); } }
+  .petal:nth-of-type(1){left:6%;animation-duration:15s;animation-delay:-2s}
+  .petal:nth-of-type(2){left:22%;animation-duration:19s;animation-delay:-9s;width:10px;height:13px}
+  .petal:nth-of-type(3){left:40%;animation-duration:17s;animation-delay:-5s}
+  .petal:nth-of-type(4){left:58%;animation-duration:21s;animation-delay:-12s;width:11px;height:14px}
+  .petal:nth-of-type(5){left:74%;animation-duration:16s;animation-delay:-7s}
+  .petal:nth-of-type(6){left:90%;animation-duration:20s;animation-delay:-14s;width:10px;height:13px}
+
+  .book { position:relative; z-index:1; width:min(94vw, 34rem); height:min(82vh, 48rem); perspective:2200px; }
+  .leaf { position:absolute; inset:0; transform-origin:left center;
+    transition:transform .9s cubic-bezier(.4,.1,.2,1), visibility 0s linear .9s; visibility:visible; }
+  .leaf.flipped { transform:rotateY(-180deg); visibility:hidden; }
+  .leaf:not(.flipped) { transition:transform .9s cubic-bezier(.4,.1,.2,1), visibility 0s; }
+
+  .side { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    background:linear-gradient(170deg, #fffafc, var(--paper) 55%, var(--blush));
+    border-radius:3px 12px 12px 3px; box-shadow:0 14px 34px rgba(150,30,80,.35);
+    padding:2.4rem 2.1rem; overflow:auto; display:flex; flex-direction:column; justify-content:center; }
+  .side::before { content:""; position:absolute; left:0; top:0; bottom:0; width:12px;
+    background:linear-gradient(90deg, rgba(160,40,90,.2), transparent); pointer-events:none; }
+  .side::after { content:""; position:absolute; inset:10px 10px 10px 16px; border:1px solid var(--line);
+    border-radius:4px 9px 9px 4px; pointer-events:none; }
+  .back { transform:rotateY(180deg); background:linear-gradient(10deg, #ffeaf2, var(--blush)); }
+
+  /* cover */
+  .cover .side { background:linear-gradient(155deg, #f06a9b 0%, #d6407a 55%, #b82a64 100%); color:#fff;
+    align-items:center; text-align:center; }
+  .cover .side::after { border-color:var(--gold); inset:14px 14px 14px 20px; }
+  .cover .heart { width:64px; height:64px; margin-bottom:1.2rem; filter:drop-shadow(0 4px 8px rgba(80,0,40,.35));
+    animation:beat 2.6s ease-in-out infinite; }
+  @keyframes beat { 0%,100%{transform:scale(1)} 12%{transform:scale(1.12)} 24%{transform:scale(1)} 36%{transform:scale(1.08)} 48%{transform:scale(1)} }
+  .cover h1 { color:#fff; text-shadow:0 2px 10px rgba(90,0,45,.35); }
+  .cover .soft { color:#ffe3ee; }
+
+  h1 { font-family:"Dancing Script",cursive; font-weight:700; font-size:clamp(2.8rem,13vw,3.9rem); line-height:1.05; margin:0 0 .8rem; }
+  h2 { font-family:"Dancing Script",cursive; font-weight:700; font-size:2.3rem; line-height:1.15; margin:0 0 .9rem; color:var(--rose); }
+  p { margin:0 0 1rem; font-size:1.25rem; }
+  .soft { color:var(--soft); font-style:italic; font-size:1.1rem; }
+  .divider { color:var(--rose2); letter-spacing:.5em; font-size:.9rem; margin:.2rem 0 1rem; }
+
+  /* photo like a polaroid */
+  .photo { position:relative; width:100%; height:58%; flex:none; container-type:size; background:var(--blush);
+    border:1px solid var(--line); border-radius:3px; box-shadow:0 6px 14px rgba(150,30,80,.2);
+    transform:rotate(-1.5deg); margin-bottom:1.1rem; overflow:hidden; }
+  .photo img { position:absolute; inset:8px; width:calc(100% - 16px); height:calc(100% - 16px); object-fit:cover; border-radius:1px; }
+  .photo img.rot { inset:auto; top:50%; left:50%; width:calc(100cqh - 16px); height:calc(100cqw - 16px);
+    transform:translate(-50%,-50%) rotate(-90deg); }
+  .when { font-family:"Dancing Script",cursive; font-size:1.5rem; font-weight:500; color:var(--rose); margin:0 0 .15rem; }
+
+  .reel { border-top:1px dashed var(--rose2); padding-top:.8rem; margin-top:.9rem; }
+  .reel h3 { font-family:"Dancing Script",cursive; font-weight:700; color:var(--rose); font-size:1.5rem; margin:0 0 .1rem; line-height:1.2; }
+  .reel p { font-size:1.08rem; color:var(--soft); margin:0 0 .4rem; line-height:1.4; }
+  a { color:var(--rose); font-weight:500; text-underline-offset:.25em; text-decoration-thickness:1px; }
+
+  .nav { position:relative; z-index:1; display:flex; align-items:center; gap:1rem; }
+  .nav button { font:inherit; font-size:1.1rem; font-weight:500; color:#fff; background:linear-gradient(180deg, var(--rose2), var(--rose));
+    border:0; border-radius:999px; padding:.45rem 1.5rem; cursor:pointer; min-height:44px; box-shadow:0 4px 12px rgba(150,30,80,.35); }
+  .nav button:hover:not(:disabled) { filter:brightness(1.07); }
+  .nav button:disabled { opacity:.45; cursor:default; box-shadow:none; }
+  .count { min-width:4.5rem; text-align:center; font-size:1.1rem; font-style:italic; color:#7a2650; }
+  button:focus-visible, a:focus-visible { outline:3px solid #7a2650; outline-offset:3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf, .leaf:not(.flipped) { transition:none; } .petal, .cover .heart { animation:none; } .petal{display:none}
+  }
+  .side.reelpage { padding:1.7rem 1.3rem; justify-content:flex-start; }
+  .reelpage h2 { font-size:1.7rem; margin:0 0 .3rem; }
+  .reel-frame { width:100%; flex:1 1 auto; min-height:18rem; margin:.4rem 0 .5rem; }
+  .reel-frame .instagram-media { min-width:0 !important; width:100% !important; margin:0 !important; }
+  .fallback { font-size:1rem; margin-bottom:.6rem; }
+</style>
+</head>
+<body>
+
+<span class="petal"></span><span class="petal"></span><span class="petal"></span>
+<span class="petal"></span><span class="petal"></span><span class="petal"></span>
+
+<div class="book" id="book" aria-live="polite">
+
+  <!-- EDIT EVERYTHING IN [BRACKETS] IN YOUR OWN WORDS.
+       Each <div class="leaf"> is one page. Copy/paste a leaf to add pages. -->
+
+  <!-- 1. Cover -->
+  <div class="leaf cover">
+    <div class="side">
+      <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffe3ee" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2 0 3.4 1 4.2 2.3h3.6C14.6 6 16 5 18 5c3.3 0 5.1 3.400 3.600 6.800C19.500 16.400 12 21 12 21z"/></svg>
+      <h1>For Subodhi</h1>
+      <p class="soft">Turn the page when you’re ready.</p>
+    </div>
+    <div class="side back"></div>
+  </div>
+
+  <!-- 2. Apology -->
+  <div class="leaf">
+    <div class="side">
+      <h2>I’m sorry.</h2>
+      <div class="divider">♥ ♥ ♥</div>
+      <p>You asked me for time and space, and I’m giving you both. I’m writing this so you can read it whenever you’re ready, or not at all.</p>
+      <p>I know you told me that don't do anything for you its making you hate me more. But seeing you anry/sad and doing nothing is not what I am used to. I want you to be always happy and also want to be a part of it   </p>
+    </div>
+    <div class="side back"></div>
+  </div>
+
+  <!-- 3. Understanding -->
+  <div class="leaf">
+    <div class="side">
+      <p>Though I have already conveyed everything, I still need to tell you I will respect my boundries hence forth</p>
+      <div class="divider">♥ ♥ ♥</div>
+      <p>I won't do anything that will hurt you ever again</p>
+    </div>
+    <div class="side back"></div>
+  </div>
+
+  <!-- 4–7. Memories: put photos in an "images" folder -->
+  <div class="leaf">
+    <div class="side">
+      <div class="photo"><img src="images/1.jpeg" alt="[describe the photo]" onerror="this.remove()"></div>
+      <p class="when">[6th, September 2026]</p>
+      <p>Remember this Day when we went to a club on your Birthday? Though I did mess up at that time too</p>
+    </div>
+    <div class="side back"></div>
+  </div>
+
+  <div class="leaf">
+    <div class="side">
+      <div class="photo"><img src="images/2.jpeg" alt="[describe the photo]" onerror="this.remove()"></div>
+      <p class="when">Few Days prior to your birthday</p>
+      <p>We just randomly met after you joined your job. Was pretty fun day. And i do look ugly as hell in this pic</p>
+    </div>
+    <div class="side back"></div>
+  </div>
+
+  <div class="leaf">
+    <div class="side">
+      <div class="photo"><img src="images/3.jpeg" alt="[describe the photo]" onerror="this.remove()"></div>
+      <p class="when">Somewhere in our long journey</p>
+      <p>On this day we met first time in Pune. You literally forced me to drop you off on that day(Didnt mind but had to make a lof excuses). Idk when our hangout became so natural and enjoyable</p>
+    </div>
+    <div class="side back"></div>
+  </div>
+
+  <div class="leaf">
+    <div class="side">
+      <div class="photo"><img class="rot" src="images/4.jpeg" alt="[describe the photo]" onerror="this.remove()"></div>
+      <p class="when">On the Day we first met</p>
+      <p>Who could forget this day. We had one of the best time in our life. Enjoyed so much. And hope you remember who is in the middle</p>
+    </div>
+    <div class="side back"></div>
+  </div>
+
+  <!-- 8. Reels, one per page, playing inside the page.
+       Reel code = the part between /reel/ and the next /
+       (the part between /reel/ and the last /). Keep /embed at the end. -->
+  <div class="leaf">
+    <div class="side reelpage">
+      <h2>Something I want to say to you but CANT</h2>
+      <div class="reel-frame"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgZ5edft4nP/" data-instgrm-version="14"></blockquote></div>
+      <a class="fallback" href="https://www.instagram.com/reel/DgZ5edft4nP/" target="_blank" rel="noopener">Not playing? Open in Instagram</a>
+      <p class="soft">[Why this one reminds you of her.]</p>
+    </div>
+    <div class="side back"></div>
+  </div>
+
+  <div class="leaf">
+    <div class="side reelpage">
+      <p class="when">[Short title]</p>
+      <div class="reel-frame"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfnCEVdoAAJ/" data-instgrm-version="14"></blockquote></div>
+      <a class="fallback" href="https://www.instagram.com/reel/DfnCEVdoAAJ/" target="_blank" rel="noopener">Not playing? Open in Instagram</a>
+      <p class="soft">[Why this one.]</p>
+    </div>
+    <div class="side back"></div>
+  </div>
+
+  <div class="leaf">
+    <div class="side reelpage">
+      <p class="when">[Short title]</p>
+      <div class="reel-frame"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfHhEofpdPj/" data-instgrm-version="14"></blockquote></div>
+      <a class="fallback" href="https://www.instagram.com/reel/DfHhEofpdPj/" target="_blank" rel="noopener">Not playing? Open in Instagram</a>
+      <p class="soft">[Why this one.]</p>
+    </div>
+    <div class="side back"></div>
+  </div>
+
+  <div class="leaf">
+    <div class="side reelpage">
+      <p class="when">[Short title]</p>
+      <div class="reel-frame"><video controls playsinline preload="metadata" src="images/vid.mp4" style="width:100%;max-height:100%;border-radius:8px;background:#000"></video></div>
+      <a class="fallback" href="https://www.instagram.com/reel/DfJKAAVMii6/" target="_blank" rel="noopener">Not playing? Open in Instagram</a>
+      <p class="soft">[Why this one.]</p>
+    </div>
+    <div class="side back"></div>
+  </div>
+
+  <!-- 9. Closing -->
+  <div class="leaf">
+    <div class="side">
+      <p>Ik whatever I do, you will still find it difficult to view me as before. But just wanna let you know, you are very special to me and I wish with all my heart to have you back.</p>
+      <div class="divider">♥ ♥ ♥</div>
+      <p class="soft">You don’t need to reply. Take all the time you need. I’ll be here when you’re ready.</p>
+      <p class="when">Chicoo</p>
+    </div>
+    <div class="side back"></div>
+  </div>
+</div>
+
+<div class="nav">
+  <button type="button" id="prev" aria-label="Previous page">Back</button>
+  <span class="count" id="count"></span>
+  <button type="button" id="next" aria-label="Next page">Next</button>
+</div>
+
+<script>
+  var leaves = Array.prototype.slice.call(document.querySelectorAll('.leaf'));
+  var prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+  var idx = 0, total = leaves.length;
+
+  function z() { leaves.forEach(function (l, i) { l.style.zIndex = total - i; }); }
+  function render() {
+    leaves.forEach(function (l, i) {
+      l.classList.toggle('flipped', i < idx);
+      l.inert = (i !== idx);
+      if (i === idx && l.querySelector('.instagram-media')) loadReels();
+    });
+    prev.disabled = idx === 0;
+    next.disabled = idx === total - 1;
+    count.textContent = (idx + 1) + ' of ' + total;
+  }
+  function loadReels() {
+    if (window.instgrm) { window.instgrm.Embeds.process(); return; }
+    if (document.getElementById('igjs')) return;
+    var sc = document.createElement('script');
+    sc.id = 'igjs'; sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
+    sc.onload = function () { if (window.instgrm) window.instgrm.Embeds.process(); };
+    document.body.appendChild(sc);
+  }
+  function go(n) { idx = Math.max(0, Math.min(total - 1, n)); render(); }
+
+  prev.addEventListener('click', function () { go(idx - 1); });
+  next.addEventListener('click', function () { go(idx + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(idx + 1);
+    if (e.key === 'ArrowLeft') go(idx - 1);
+  });
+
+  var sx = null;
+  var book = document.getElementById('book');
+  book.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  book.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
+
+  z(); render();
+</script>
+</body>
+</html>
